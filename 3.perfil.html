@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CEPLAN - Perfil de Usuario</title>
+    
+    <!-- ENLACE A BOOTSTRAP LOCAL -->
+    <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
+    <!-- ENLACE A ICONOS DE BOOTSTRAP -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <style>
+        :root { 
+            --color-rojo-gob: #9A1413;
+        }
+        
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+            font-family: system-ui, -apple-system, sans-serif;
+            overflow: hidden;
+        }
+
+        .window-wrapper {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* BARRA SUPERIOR ROJA */
+        .top-red-bar {
+            background-color: var(--color-rojo-gob);
+            height: 50px;
+            width: 100%;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 0 24px;
+            color: #ffffff;
+            flex-shrink: 0;
+        }
+
+        .top-bar-actions {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        /* Contenedor relativo para el contador de la campana */
+        .notification-trigger {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -4px;
+            right: -6px;
+            background-color: #DC2626;
+            color: #ffffff;
+            font-size: 0.62rem;
+            font-weight: bold;
+            border-radius: 50%;
+            width: 14px;
+            height: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--color-rojo-gob);
+        }
+
+        .user-profile-top {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.8rem;
+        }
+
+        .user-avatar-small {
+            width: 28px;
+            height: 28px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+
+        /* ESTRUCTURA BODY */
+        .body-layout {
+            display: flex;
+            flex-grow: 1;
+            height: calc(100vh - 50px);
+            width: 100%;
+        }
+
+        /* BARRA LATERAL IZQUIERDA */
+        .sidebar-left {
+            width: 60px;
+            background-color: #F8F9FA;
+            border-right: 1px solid #E5E7EB;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 15px;
+            gap: 20px;
+            flex-shrink: 0;
+        }
+
+        .sidebar-icon {
+            color: #6B7280;
+            font-size: 1.15rem;
+            cursor: pointer;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+        }
+        .sidebar-icon:hover, .sidebar-icon.active {
+            background-color: #E5E7EB;
+            color: #111827;
+        }
+
+        /* ESPACIO DE TRABAJO */
+        .main-workspace {
+            flex-grow: 1;
+            padding: 30px 50px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .workspace-title {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 25px;
+        }
+
+        /* CUADRO DEL PERFIL */
+        .profile-canvas-box {
+            max-width: 1292px;
+            width: 100%;
+        }
+
+        .profile-header-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        /* Borde rojo de avatar según captura */
+        .avatar-main {
+            width: 74px;
+            height: 74px;
+            background-color: #DBEAFE;
+            color: #2563EB;
+            border-radius: 8px;
+            border: 2px solid #DC2626; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+        }
+
+        /* PESTAÑAS */
+        .tabs-row {
+            border-bottom: 1px solid #E5E7EB;
+            margin-bottom: 30px;
+        }
+        .tab-link-custom {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #6B7280;
+            padding-bottom: 8px;
+            margin-right: 40px;
+            display: inline-block;
+            text-decoration: none;
+        }
+        .tab-link-custom.active {
+            color: #2563EB;
+            border-bottom: 2px solid #2563EB;
+        }
+
+        /* BLOQUES DE DATOS CON LA REQUISITADA SOMBRA GRIS SUTIL */
+        .data-card-field {
+            background-color: #F9FAFB;
+            border: 1px solid #E5E7EB;
+            border-radius: 6px;
+            padding: 10px 14px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04); 
+            min-height: 65px;
+            margin-bottom: 18px;
+        }
+
+        .data-label {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: #6B7280;
+            margin-bottom: 2px;
+            text-transform: uppercase;
+            letter-spacing: 0.2px;
+        }
+        
+        .data-value {
+            font-size: 0.88rem;
+            color: #111827;
+            font-weight: 500;
+        }
+
+        /* LOGO PIE DE PÁGINA */
+        .footer-left-logo {
+            padding-top: 20px;
+        }
+        .footer-left-logo img {
+            max-height: 38px;
+            width: auto;
+        }
+
+        /* CONTADOR INTERNO DE SEGURIDAD (DISCRETO) */
+        .tracker-dev-pill {
+            position: fixed;
+            bottom: 15px;
+            right: 20px;
+            background: rgba(17, 24, 39, 0.85);
+            color: #fff;
+            padding: 3px 8px;
+            font-size: 0.7rem;
+            border-radius: 4px;
+            pointer-events: none;
+            z-index: 10000;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="window-wrapper">
+
+        <!-- 1. BARRA SUPERIOR ROJA COMPLETA -->
+        <header class="top-red-bar">
+            <div class="top-bar-actions">
+                <!-- Signo de ayuda -->
+                <i class="bi bi-question-circle" style="cursor: pointer; font-size: 1.1rem;"></i>
+                
+                <!-- CAMPANITA CON NOTIFICACIÓN EN NÚMERO SOLICITADA -->
+                <div class="notification-trigger">
+                    <i class="bi bi-bell"></i>
+                    <span class="notification-badge">3</span>
+                </div>
+
+                <!-- Perfil desplegado -->
+                <div class="user-profile-top ms-2">
+                    <div class="user-avatar-small">
+                        <i class="bi bi-person-fill text-white-50"></i>
+                    </div>
+                    <div class="text-end" style="line-height: 1.2;">
+                        <span class="d-block fw-semibold">Osorio Montes, Adriana</span>
+                        <span class="d-block text-white-50" style="font-size: 0.7rem;">Operador</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- 2. DISTRIBUCIÓN -->
+        <div class="body-layout">
+            
+            <!-- BARRA LATERAL COMPLETA CON ICONOS FALTANTES -->
+            <aside class="sidebar-left">
+                <div class="sidebar-icon"><i class="bi bi-list"></i></div>
+                <div class="sidebar-icon"><i class="bi bi-house-door"></i></div>
+                <div class="sidebar-icon active"><i class="bi bi-building"></i></div>
+                <div class="sidebar-icon"><i class="bi bi-file-earmark-text"></i></div>
+                <div class="sidebar-icon mt-auto mb-2"><i class="bi bi-search"></i></div>
+            </aside>
+
+            <!-- ESPACIO DE TRABAJO -->
+            <main class="main-workspace">
+                
+                <div class="profile-canvas-box">
+                    <div class="workspace-title">Perfil de usuario</div>
+
+                    <!-- Cabecera de Ficha -->
+                    <div class="profile-header-info">
+                        <div class="avatar-main">
+                            <i class="bi bi-person-fill"></i>
+                        </div>
+                        <div>
+                            <h3 class="fw-bold h5 mb-1" style="color: #111827;">Mendoza Quispe, July Camila <span class="badge bg-success-subtle text-success border border-success-subtle ms-2" style="font-size: 0.65rem; vertical-align: middle;">Active</span></h3>
+                            <p class="text-muted small mb-0">Administrador de Recursos</p>
+                            <p class="text-secondary x-small mb-0" style="font-size: 0.75rem;">011 Ministerio de Salud</p>
+                        </div>
+                    </div>
+
+                    <!-- Pestañas -->
+                    <div class="tabs-row">
+                        <a href="#" class="tab-link-custom active">Información básica</a>
+                        <a href="#" class="tab-link-custom">Responsabilidades</a>
+                        <a href="#" class="tab-link-custom">Historial de responsabilidades</a>
+                    </div>
+
+                    <!-- Formulario con sombras en los bloques -->
+                    <div class="container-fluid p-0">
+                        <div class="row g-3">
+                            <!-- Fila 1 -->
+                            <div class="col-md-4">
+                                <div class="data-card-field">
+                                    <div class="data-label">Nombres</div>
+                                    <div class="data-value">July Camila</div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="data-card-field">
+                                    <div class="data-label">Primer Apellido</div>
+                                    <div class="data-value">Mendoza</div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="data-card-field">
+                                    <div class="data-label">Segundo Apellido</div>
+                                    <div class="data-value">Quispe</div>
+                                </div>
+                            </div>
+
+                            <!-- Fila 2 -->
+                            <div class="col-md-4">
+                                <div class="data-card-field">
+                                    <div class="data-label">Tipo de Documento de Identidad</div>
+                                    <div class="data-value">DNI</div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="data-card-field">
+                                    <div class="data-label">N° de Documento de Identidad</div>
+                                    <div class="data-value">07079879</div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="data-card-field">
+                                    <div class="data-label">Fecha de nacimiento</div>
+                                    <div class="data-value">15 / 04 / 1944</div>
+                                </div>
+                            </div>
+
+                            <!-- Fila 3 -->
+                            <div class="col-md-4">
+                                <div class="data-card-field">
+                                    <div class="data-label">Nacionalidad</div>
+                                    <div class="data-value">Peruana</div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="data-card-field">
+                                    <div class="data-label">Sexo</div>
+                                    <div class="data-value">Femenino</div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="data-card-field position-relative">
+                                    <div class="data-label">Correo electrónico principal</div>
+                                    <div class="data-value">test@minsa.gob.pe <i class="bi bi-pencil small text-muted ms-1" style="cursor:pointer; font-size: 0.75rem;"></i></div>
+                                </div>
+                            </div>
+
+                            <!-- Fila 4 -->
+                            <div class="col-md-4">
+                                <div class="data-card-field">
+                                    <div class="data-label">Correo electrónico secundario (Opcional)</div>
+                                    <div class="data-value text-muted">—</div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="data-card-field">
+                                    <div class="data-label">Teléfono Móvil</div>
+                                    <div class="data-value">+51 999 999 999 <i class="bi bi-pencil small text-muted ms-1" style="cursor:pointer; font-size: 0.75rem;"></i></div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="data-card-field">
+                                    <div class="data-label">Teléfono secundario (Opcional)</div>
+                                    <div class="data-value text-muted">Tipo <i class="bi bi-chevron-down ms-1" style="font-size: 0.7rem;"></i></div>
+                                </div>
+                            </div>
+
+                            <!-- Fila 5 -->
+                            <div class="col-md-4">
+                                <div class="data-card-field">
+                                    <div class="data-label">Tipo de Contratación</div>
+                                    <div class="data-value">CAS</div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="data-card-field">
+                                    <div class="data-label">Fecha de contratación</div>
+                                    <div class="data-value">09 / 03 / 2015</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- PIE DE PÁGINA ABAJO A LA IZQUIERDA -->
+                <div class="footer-left-logo">
+                    <img src="assets/group.png" alt="Gobierno del Perú Logo">
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- MONITOR DE TIEMPO INTERNO PARA TU CONTROL -->
+    <div class="tracker-dev-pill">
+        Expiración: <span id="timerTxt">60</span>s
+    </div>
+
+    <!-- MODAL DE EXPIRED DE SEGURIDAD -->
+    <div class="modal fade" id="sessionModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" style="max-width: 380px;">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-body text-center p-4">
+                    <div class="text-warning display-5 mb-3">
+                        <i class="bi bi-exclamation-triangle-fill"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2">¿Sigues ahí?</h5>
+                    <p class="text-muted small mb-4">Tu sesión está por expirar debido a las políticas de protección y seguridad de CEPLAN.</p>
+                    <div class="d-flex gap-2">
+                        <button type="button" class="btn btn-light w-50 btn-sm fw-semibold" onclick="forzarExpiracion()">Salir</button>
+                        <button type="button" class="btn btn-primary w-50 btn-sm fw-semibold" onclick="restablecerReloj()">Extender</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let segundos = 60;
+        let relojInactivity;
+        let modalControl;
+
+        window.onload = function() {
+            modalControl = new bootstrap.Modal(document.getElementById('sessionModal'));
+            startInactivityCountdown();
+        };
+
+        function startInactivityCountdown() {
+            relojInactivity = setInterval(() => {
+                segundos--;
+                document.getElementById('timerTxt').innerText = segundos;
+
+                if (segundos === 15) {
+                    modalControl.show();
+                }
+
+                if (segundos <= 0) {
+                    clearInterval(relojInactivity);
+                    forzarExpiracion();
+                }
+            }, 1000);
+        }
+
+        function restablecerReloj() {
+            segundos = 60;
+            document.getElementById('timerTxt').innerText = segundos;
+            modalControl.hide();
+        }
+
+        function forzarExpiracion() {
+            modalControl.hide();
+            clearInterval(relojInactivity);
+            window.location.href = "2.login.html";
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CEPLAN - Iniciar Sesión</title>
+   
+    <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+   
+    <style>
+        :root {
+            --color-ceplan-rojo: #9A1413;
+            --color-ceplan-azul: #3B82F6;
+        }
+       
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            background-color: #F3F4F6;
+            background: linear-gradient(to bottom, #ffffff 40%, #E5E7EB 100%);
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+
+        .page-container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            width: 100vw;
+            position: relative;
+            background-image: url('assets/fondo.png');
+            background-repeat: no-repeat;
+            background-position: center; 
+            background-size: auto 100%; 
+        }
+
+        .login-wrapper {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        .navbar-login {
+            background-color: var(--color-ceplan-rojo);
+            height: 50px;
+            flex-shrink: 0;
+        }
+
+        .login-content {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            width: 100%;
+            max-width: 420px;
+            padding: 35px;
+        }
+
+        .identity-selector {
+            display: flex;
+            border: 1px solid #D1D5DB;
+            border-radius: 6px;
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+        .identity-option {
+            flex: 1;
+            text-align: center;
+            padding: 8px 0;
+            font-size: 0.82rem;
+            font-weight: 500;
+            cursor: pointer;
+            user-select: none;
+            transition: background 0.2s, color 0.2s;
+            color: #4B5563;
+            background-color: #ffffff;
+        }
+        .identity-option.active {
+            background-color: #4B5563;
+            color: #ffffff;
+        }
+
+        .login-label {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 6px;
+        }
+
+        .input-login-wrapper {
+            position: relative;
+            margin-bottom: 16px;
+        }
+        .input-login-wrapper .bi-main {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9CA3AF;
+            font-size: 1rem;
+        }
+        .input-login-wrapper .bi-eye-toggle {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9CA3AF;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        .form-control-login {
+            font-size: 0.88rem;
+            padding-left: 40px;
+            padding-right: 40px;
+            height: 44px;
+            border-radius: 6px;
+            border: 1px solid #D1D5DB;
+            background-color: #ffffff;
+            color: #111827;
+        }
+        .form-control-login::placeholder {
+            color: #9CA3AF;
+        }
+        .form-control-login:focus {
+            border-color: #9CA3AF;
+            box-shadow: none;
+            background-color: #ffffff;
+        }
+
+        .error-message-box {
+            font-size: 0.78rem;
+            color: #DC3545;
+            background-color: #FDF2F2;
+            border: 1px solid #F8D7DA;
+            padding: 8px 12px;
+            border-radius: 6px;
+            margin-bottom: 16px;
+            text-align: left;
+            font-weight: 500;
+        }
+
+        .forgot-link {
+            font-size: 0.78rem;
+            color: #2563EB !important;
+            font-weight: 500;
+        }
+
+        .btn-ceplan-azul {
+            background-color: #4B779A;
+            color: #ffffff !important;
+            font-weight: 500;
+            font-size: 0.9rem;
+            height: 44px;
+            border: none;
+            border-radius: 6px;
+            width: 100%;
+            transition: background-color 0.2s;
+        }
+        .btn-ceplan-azul:hover {
+            background-color: #3B5E7A;
+        }
+
+        .soporte-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 4px;
+            font-size: 0.78rem;
+            color: #1E40AF;
+            text-align: left;
+            margin-top: 30px;
+        }
+        .soporte-box .bi-headset {
+            font-size: 1.8rem;
+            color: #2563EB;
+        }
+        .soporte-box a {
+            color: #2563EB;
+            text-decoration: underline;
+        }
+
+        .footer-brand-bar {
+            width: 100%;
+            height: 72px;
+            background-color: #F8F8F8;
+            border-top: 1px solid #C9CDD0;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 39px;
+            flex-shrink: 0;
+        }
+        .footer-brand-bar img {
+            max-height: 45px;
+            width: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page-container">
+        <div class="login-wrapper">
+
+            <nav class="navbar navbar-login d-flex px-4 justify-content-between text-white align-items-center">
+                <span class="fw-bold fs-6">CEPLAN</span>
+                <div class="fs-5" style="cursor: pointer;"><i class="bi bi-question-circle-fill"></i></div>
+            </nav>
+
+            <div class="login-content">
+                <div class="login-card">
+                   
+                    <div class="identity-selector">
+                        <div class="identity-option active" id="tabDni" onclick="setDocType('DNI')">DNI</div>
+                        <div class="identity-option" id="tabCe" onclick="setDocType('CE')">CE</div>
+                    </div>
+
+                    <div class="text-start">
+                        <label class="login-label">Usuario</label>
+                        <div class="input-login-wrapper">
+                            <i class="bi bi-person bi-main"></i>
+                            <input type="text" id="inputUser" class="form-control form-control-login" placeholder="Ingresar usuario">
+                        </div>
+                       
+                        <label class="login-label">Contraseña</label>
+                        <div class="input-login-wrapper">
+                            <i class="bi bi-lock bi-main"></i>
+                            <input type="password" id="inputPass" class="form-control form-control-login" placeholder="Ingresar contraseña">
+                            <i class="bi bi-eye bi-eye-toggle" onclick="togglePassVisibility()"></i>
+                        </div>
+
+                        <div id="errorBox" class="error-message-box d-none">
+                            <i class="bi bi-exclamation-circle-fill me-1"></i>
+                            Credenciales incorrectas. Intento fallido <span id="intentosFallidos">0</span> de 4.
+                        </div>
+                       
+                        <div class="mb-4">
+                            <a href="#" class="forgot-link text-decoration-none">¿Olvidó su contraseña?</a>
+                        </div>
+                    </div>
+
+                    <a href="javascript:void(0);" class="btn btn-ceplan-azul d-flex align-items-center justify-content-center text-decoration-none" onclick="procesarLogin()">
+                        Ingresar
+                    </a>
+
+                    <div class="soporte-box">
+                        <i class="bi bi-person-workspace bi-headset"></i>
+                        <div>
+                            ¿Necesita ayuda?, <a href="#" class="text-decoration-none">contacte con el área de soporte.</a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="footer-brand-bar">
+                <img src="assets/group.png" alt="Logo Institucional Perú">
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        let cvf = parseInt(localStorage.getItem('contador_errores')) || 0;
+        let selectedDocType = 'DNI';
+
+        window.onload = function() {
+            const errorBox = document.getElementById('errorBox');
+            const intentosTxt = document.getElementById('intentosFallidos');
+           
+            if (cvf > 0 && cvf < 5) {
+                errorBox.classList.remove('d-none');
+                intentosTxt.innerText = cvf;
+            }
+        };
+
+        function setDocType(type) {
+            selectedDocType = type;
+            document.getElementById('tabDni').classList.toggle('active', type === 'DNI');
+            document.getElementById('tabCe').classList.toggle('active', type === 'CE');
+        }
+
+        function togglePassVisibility() {
+            const passInput = document.getElementById('inputPass');
+            if (passInput.type === 'password') {
+                passInput.type = 'text';
+            } else {
+                passInput.type = 'password';
+            }
+        }
+
+        function procesarLogin() {
+            const user = document.getElementById('inputUser').value.trim();
+            const pass = document.getElementById('inputPass').value.trim();
+            const errorBox = document.getElementById('errorBox');
+            const intentosTxt = document.getElementById('intentosFallidos');
+
+            if (user === "admin" && pass === "123") {
+                localStorage.removeItem('contador_errores');
+                window.location.href = "3.perfil.html";
+            } else {
+                cvf++;
+                localStorage.setItem('contador_errores', cvf);
+               
+                if (cvf >= 5) {
+                    localStorage.removeItem('contador_errores');
+                    window.location.href = "4.bloqueo.html";
+                } else {
+                    errorBox.classList.remove('d-none');
+                    intentosTxt.innerText = cvf;
+                }
+            }
+        }
+    </script>
+
+</body>
+</html>
